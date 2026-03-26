@@ -1,8 +1,13 @@
-function PokemonCard({ pokemon }: any) {
+interface Pokemon {
+    name: string;
+    imgSrc?: string;
+}
+
+function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
     return (
         <div>
             <h2>{pokemon.name}</h2>
-            <img src={pokemon.imgSrc} />
+            {pokemon.imgSrc && <img src={pokemon.imgSrc} />}
         </div>
     );
 }
