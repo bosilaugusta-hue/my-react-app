@@ -1,13 +1,19 @@
-interface Pokemon {
+type Pokemon = {
     name: string;
     imgSrc?: string;
-}
+};
 
-function PokemonCard({ pokemon }: { pokemon: Pokemon }) {
+type Props = {
+    pokemon: Pokemon;
+};
+
+function PokemonCard({ pokemon }: Props) {
     return (
         <div>
             <h2>{pokemon.name}</h2>
-            {pokemon.imgSrc && <img src={pokemon.imgSrc} />}
+            {pokemon.imgSrc && (
+                <img src={pokemon.imgSrc} alt={pokemon.name} width={200} />
+            )}
         </div>
     );
 }
